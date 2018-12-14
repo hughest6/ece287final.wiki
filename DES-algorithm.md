@@ -116,12 +116,17 @@ Table 4
 Using the resulting 48-bit expansion of Rn-1, we then XOR with Kn. We now look at this as eight groups of 6 bits, each operated on by the respective S box (Table 6), S-1 operates on the first 6 bits, S-2 on the second, etc. The first and last bits of the 6-bit block are read together, giving us a number between 0 and 3, and the middle four are read, giving us 0-15. Looking at the S boxes, the number 0-3 tells us what row to use, and the 0-15 tells us the column. We then obtain the specified number, and combine them back together sequentially for a message of 32 bits. The first of eight s-boxes are shown below.
 Table 5
                             Sbox1
+
 Row
+
 No.    0  1   2  3   4  5   6  7   8  9  10 11  12 13  14 15
 
   0   14  4  13  1   2 15  11  8   3 10   6 12   5  9   0  7
+
   1    0 15   7  4  14  2  13  1  10  6  12 11   9  5   3  8
+
   2    4  1  14  8  13  6   2 11  15 12   9  7   3 10   5  0
+
   3   15 12   8  2   4  9   1  7   5 11   3 14  10  0   6 13
 
 This 32-bit message is run through a final permutation (Table 7) for the final result for the f function, and we then XOR this with Ln-1.
