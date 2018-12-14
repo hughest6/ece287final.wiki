@@ -165,6 +165,10 @@ Unfortunately the encrypted output was not exactly correct. There is an issue ei
 # Conclusion
 Overall this project turned out to be much more difficult than originally anticipated. The majority of the struggle came with getting the finite state machines running correctly in the Verilog script. These state machines are much easier to write out on paper and give the false illusion that the program will be just as easy. However this project did prove to be very interesting and understanding the ideas behind encryption algorithms is very intriguing.
 
+# Video Demonstration
+The following video demonstrates some of the capabilities our design has.
+https://youtu.be/3_nHP9_fWxQ
+
 # Works Cited
 Grabbe, J. “The DES Algorithm Illustrated.” The DES Algorithm Illustrated, page.math.tu-berlin.de/~kant/teaching/hess/krypto-ws2006/des.htm.
 
