@@ -5,7 +5,7 @@ How It Works.
 **KEY GENERATION**
 The way DES works is that it takes a 64 bit message and encrypts it using an apparent 64 bit key, who’s every 8th bit is ignored by the algorithm, making the actual key size only 56 bits. The next step is to generate 16 subkeys from the key. The key is rearranged according to Table 1. To explain, you rearrange the order by taking the 57th bit of the key, and it becomes the first, the 49th the 2nd, etc. resulting in a new 56-bit message.
 
-Table 1
+Table 1 \n
 57   49    41   33    25    17    9
 1   58    50   42    34    26   18
 10    2    59   51    43    35   27
