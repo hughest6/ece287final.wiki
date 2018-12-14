@@ -148,18 +148,24 @@ Table 7
             
 33     1   41     9    49   17    57   25
 
-# Our Design.
+# Our Design
 To get the algorithm started, a wrapper module is used which generates a known key and message. From here the two main modules are created which generate the key and the encrypted output. The wrapper module interacts with the encryption module and the encryption module takes the values from the key module.  
 
-The key generation module was written as an FSM. It takes the 64-bit key input and runs it through the key generation process as described above. It takes the Key, rearranges it in the first permutation, splits the bits in half, and left shifts accordingly. The C and D blocks are put back together, and rearranged into the subkeys. Once all the keys are generated, the module gives an output signal and reverts back to the begin state.
+The key generation module was written as an FSM. It takes the 64-bit key input and runs it through the key generation process as described above. It takes the Key, rearranges it in the first permutation, splits the bits in half, and left shifts accordingly. The C and D blocks are put back together, and rearranged into the sub keys. Once all the keys are generated, the module gives an output signal and reverts back to the begin state.
 
-The encryption module itself is where most of the work takes place. This involves a 10 step finite state machine which follows the steps outlined above.  
-We wrote a display module in hexadecimal values for all 8 of the seven segment displays as case statements to represent our encrypted data.
-For the S-boxes, we a separate module for each box. We first wrote case statements looking at the first and last bits of the 6-bit messages for the S-boxes to assign a row from the S-box tables. We then nested another case statement which used the center 4 bits to assign the column, effectively transforming our code the same way as the tables.
+The encryption module itself is where most of the work takes place. This involves a 10 step finite state machine which follows the steps outlined above. 6 of the 10 steps are looped a total of 16 times. This loop is what handles the iteration of the message with all of the different keys. A counter is used which increments every time the loop completes and this counter value is available as one of the display possibilities. After this counter completes, the final key is permutated one last time which is the final output of the encryption.
 
+Some other notable support functions would be the ram and display modules. The ram modules are able to store values which is necessary in the complicated finite state machines used.  The display module outputs a given four bit value as a hex value to the 7-segment displays.  This allows the user to see what is currently stored in important registers by flipping a combination of the switches.  Switch0 is used as reset, switch1 toggles between the first and last 32 bits of the given ram, and switch2, switch3 allow for 4 different ram locations to be checked.  00 displays input number, 01 displays input key, 10 displays the encrypted output, and 11 displays the counter for the encryption state machine.  
 
+# Results
+Unfortunately the encrypted output was not exactly correct. There is an issue either with one of the many permutation blocks or the key module. The issue was narrowed out of the encryption block by checking every single ram register used over the entire module. There was not enough to do this for the key module and as such the issue was not solved.  However, the finite state machines themselves seem to be working well so a logical error must be occurring in the key module. This design could be improved by insuring the output is correct. It could also be improved by including some more functionality for user IO. It would be nice to be able to write in a key and a message instead of having it them as hard code in the Verilog script.
 
+# Conclusion
+Overall this project turned out to be much more difficult than originally anticipated. The majority of the struggle came with getting the finite state machines running correctly in the Verilog script. These state machines are much easier to write out on paper and give the false illusion that the program will be just as easy. However this project did prove to be very interesting and understanding the ideas behind encryption algorithms is very intriguing.
 
-Works Cited
+# Works Cited
 Grabbe, J. “The DES Algorithm Illustrated.” The DES Algorithm Illustrated, page.math.tu-berlin.de/~kant/teaching/hess/krypto-ws2006/des.htm.
+
+tutorialspoint.com. “Data Encryption Standard.” Www.tutorialspoint.com, Tutorials Point, 2018, www.tutorialspoint.com/cryptography/data_encryption_standard.htm.
+
 
