@@ -128,6 +128,7 @@ This 32-bit message is run through a final permutation (Table 7) for the final r
 Table 6
  
 At the end of the permutations of Ln and Rn, we put them back together, but with the right block on the left and the left block on the right. We then apply a final permutation to the 64-bit message (Table 8), which is the final encrypted data form.
+
 Table 7
  
 # Our Design.
