@@ -1,70 +1,116 @@
-**What Is DES?**
+# What Is DES?
 Data Encryption Standard (DES) the National Bureau of Standards called for new cryptographic algorithms to secure data involving crime, governmental purchases, healthcare records, and other high-value information. IBM developed an algorithm called LUCIFER, which was adopted and remodeled by the NBS to form the DES in 1977. Not long after, DES was adopted by other various domains outside off the government such as banking and non-digital media (public telephone lines). Today, the original DES algorithm is no longer used as it is relatively easy to break with modern computers. A very similar replacement is Triple DES which simply runs the algorithm three times with three different keys. However, this method is relatively slow compared to other algorithms and as such is not used much.
 
-How It Works.
+# How It Works.
+
 **KEY GENERATION**
 The way DES works is that it takes a 64 bit message and encrypts it using an apparent 64 bit key, who’s every 8th bit is ignored by the algorithm, making the actual key size only 56 bits. The next step is to generate 16 subkeys from the key. The key is rearranged according to Table 1. To explain, you rearrange the order by taking the 57th bit of the key, and it becomes the first, the 49th the 2nd, etc. resulting in a new 56-bit message.
 
 Table 1
+
 57   49    41   33    25    17    9
+
 1   58    50   42    34    26   18
+
 10    2    59   51    43    35   27
+
 19   11     3   60    52    44   36
+
 63   55    47   39    31    23   15
+
 7   62    54   46    38    30   22
+
 14    6    61   53    45    37   29
+
 21   13     5   28    20    12    4
   
 The 56-bit key is split half into two 28-bit blocks, C0 and Do. Blocks Cn and Dn¬ are computed using left shifts from the previous block. The number of shifts varies between numbers and is illustrated in Table 2.
+
 Table 2
+
 Iteration  Shift
+
 Number     Number
+
 1          1
+
 2          1
+
 3          2
+
 4          2
+
 5          2
+
 6          2
+
 7          2
+
 8          2
+
 9          1
+
 10          2
+
 11          2
+
 12          2
+
 13          2
+
 14          2
+
 15          2
+
 16          1
  
 Blocks Cn and Dn (1<n<16) are put back together to generate sixteen 56-bit keys, which are then rearranged (in the same manner as Table 1)to generate the 48-bit subkey, Kn, for each pair.
 
 **ENCODING**
 Now that the keys are generated, we can start on the actual encoding. The 64-bit input message is first rearranged (Table 4) into an initial permutation (IP).
+
 Table 3
+
  14    17   11    24     1    5
+
  3     28   15     6    21   10
+
  23    19   12     4    26    8
+
  16     7   27    20    13    2
+
  41    52   31    37    47   55
+
  30    40   51    45    33   48
+
  44    49   39    56    34   53
+
  46    42   50    36    29   32
 
 The IP is then divided into the left and right 32-bit block (L0 and R0 respectively). We then generate Ln and Rn (1<n<16) from the previous blocks, using the following equations, where + means XOR operation. 
 
 Ln = Rn-1
+
 Rn = Ln-1 + f(Rn-1, Kn)
  
 To perform the f function, we first need to expand Rn-1 from 32 bits to 48 using the following Table 5.
+
 Table 4
 
 32     1    2     3     4    5
+
 4     5    6     7     8    9
+
 8     9   10    11    12   13
+
 12    13   14    15    16   17
+
 16    17   18    19    20   21
+
 20    21   22    23    24   25
+
 24    25   26    27    28   29
+
 28    29   30    31    32    1
  
 Using the resulting 48-bit expansion of Rn-1, we then XOR with Kn. We now look at this as eight groups of 6 bits, each operated on by the respective S box (Table 6), S-1 operates on the first 6 bits, S-2 on the second, etc. The first and last bits of the 6-bit block are read together, giving us a number between 0 and 3, and the middle four are read, giving us 0-15. Looking at the S boxes, the number 0-3 tells us what row to use, and the 0-15 tells us the column. We then obtain the specified number, and combine them back together sequentially for a message of 32 bits. The first of eight s-boxes are shown below.
@@ -84,9 +130,12 @@ Table 6
 At the end of the permutations of Ln and Rn, we put them back together, but with the right block on the left and the left block on the right. We then apply a final permutation to the 64-bit message (Table 8), which is the final encrypted data form.
 Table 7
  
-Our Design.
-The Key generation module was written as an FSM. It takes the 64-bit key input and runs it through the key generation process as described above. It takes the Key, rearranges it in the first permutation, splits the bits in half, and left shifts accordingly. The C and D blocks are put back together, and rearranged into the subkeys. Once all the keys are generated, the module gives an output signal and reverts back to the begin state.
-The actual encryption module calls
+# Our Design.
+To get the algorithm started, a wrapper module is used which generates a known key and message. From here the two main modules are created which generate the key and the encrypted output. The wrapper module interacts with the encryption module and the encryption module takes the values from the key module.  
+
+The key generation module was written as an FSM. It takes the 64-bit key input and runs it through the key generation process as described above. It takes the Key, rearranges it in the first permutation, splits the bits in half, and left shifts accordingly. The C and D blocks are put back together, and rearranged into the subkeys. Once all the keys are generated, the module gives an output signal and reverts back to the begin state.
+
+The encryption module itself is where most of the work takes place. This involves a 10 step finite state machine which follows the steps outlined above.  
 We wrote a display module in hexadecimal values for all 8 of the seven segment displays as case statements to represent our encrypted data.
 For the S-boxes, we a separate module for each box. We first wrote case statements looking at the first and last bits of the 6-bit messages for the S-boxes to assign a row from the S-box tables. We then nested another case statement which used the center 4 bits to assign the column, effectively transforming our code the same way as the tables.
 
