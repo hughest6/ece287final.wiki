@@ -4,6 +4,7 @@ Data Encryption Standard (DES) the National Bureau of Standards called for new c
 # How It Works.
 
 **KEY GENERATION**
+
 The way DES works is that it takes a 64 bit message and encrypts it using an apparent 64 bit key, who’s every 8th bit is ignored by the algorithm, making the actual key size only 56 bits. The next step is to generate 16 subkeys from the key. The key is rearranged according to Table 1. To explain, you rearrange the order by taking the 57th bit of the key, and it becomes the first, the 49th the 2nd, etc. resulting in a new 56-bit message.
 
 Table 1
@@ -67,6 +68,7 @@ Number     Number
 Blocks Cn and Dn (1<n<16) are put back together to generate sixteen 56-bit keys, which are then rearranged (in the same manner as Table 1)to generate the 48-bit subkey, Kn, for each pair.
 
 **ENCODING**
+
 Now that the keys are generated, we can start on the actual encoding. The 64-bit input message is first rearranged (Table 4) into an initial permutation (IP).
 
 Table 3
