@@ -114,20 +114,16 @@ Table 4
 28    29   30    31    32    1
  
 Using the resulting 48-bit expansion of Rn-1, we then XOR with Kn. We now look at this as eight groups of 6 bits, each operated on by the respective S box (Table 6), S-1 operates on the first 6 bits, S-2 on the second, etc. The first and last bits of the 6-bit block are read together, giving us a number between 0 and 3, and the middle four are read, giving us 0-15. Looking at the S boxes, the number 0-3 tells us what row to use, and the 0-15 tells us the column. We then obtain the specified number, and combine them back together sequentially for a message of 32 bits. The first of eight s-boxes are shown below.
-Table 5
-                            Sbox1
 
-Row
+Table 5   
 
-No.    0  1   2  3   4  5   6  7   8  9  10 11  12 13  14 15
+14  4  13  1   2 15  11  8   3 10   6 12   5  9   0  7
 
-  0   14  4  13  1   2 15  11  8   3 10   6 12   5  9   0  7
+0 15   7  4  14  2  13  1  10  6  12 11   9  5   3  8
 
-  1    0 15   7  4  14  2  13  1  10  6  12 11   9  5   3  8
+4  1  14  8  13  6   2 11  15 12   9  7   3 10   5  0
 
-  2    4  1  14  8  13  6   2 11  15 12   9  7   3 10   5  0
-
-  3   15 12   8  2   4  9   1  7   5 11   3 14  10  0   6 13
+15 12   8  2   4  9   1  7   5 11   3 14  10  0   6 13
 
 This 32-bit message is run through a final permutation (Table 7) for the final result for the f function, and we then XOR this with Ln-1.
 Table 6
@@ -136,6 +132,22 @@ At the end of the permutations of Ln and Rn, we put them back together, but with
 
 Table 7
  
+40     8   48    16    56   24    64   32
+            
+39     7   47    15    55   23    63   31
+            
+38     6   46    14    54   22    62   30
+           
+37     5   45    13    53   21    61   29
+            
+36     4   44    12    52   20    60   28
+            
+35     3   43    11    51   19    59   27
+            
+34     2   42    10    50   18    58   26
+            
+33     1   41     9    49   17    57   25
+
 # Our Design.
 To get the algorithm started, a wrapper module is used which generates a known key and message. From here the two main modules are created which generate the key and the encrypted output. The wrapper module interacts with the encryption module and the encryption module takes the values from the key module.  
 
